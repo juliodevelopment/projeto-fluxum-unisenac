@@ -50,6 +50,49 @@ function iniciarCadastro({ api, tituloNovo, nomeRegistro, camposTabela, carregar
         cancelar.hidden = true;
     }
 
+    function editar(registro){
+        if(ocupado){
+            return;
+        }
+
+        idEdicao = registro.id;
+
+        for(const campo of campos){
+            campo.value = registro[campo.name] ?? '';
+        }
+
+        titulo.textContent = `Editar ${nomeRegistro.toLowerCase()} ${registro.id}`;
+        salvar.textContent = 'Salvar alterações';
+        cancelar.hidden = false;
+        avisar('Edite os campos e salve as alterações.');
+        campos[0].focus();
+    }
+
+    function excluir(registro){
+        executar(async () => {
+            const resultado = conferir(await api.excluir(registro.id));
+
+            if(resultado.cancelado){
+                return;
+            }
+
+            if(idEdicao === registro.id){
+                limparFormulario();
+            }
+            await atualizarAposGravacao('Exclusão concluída.');
+        });
+    }
+
+    function criarBotao(texto, classe, acao, id){
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.textContent = texto;
+        botao.className = classe;
+        botao.setAttribute('aria-label', `${texto} ${nomeRegistro.toLowerCase()} ${id}`);
+        botao.addEventListener('click', acao);
+        return botao;
+    }
+
     async function carregarLista(){
         const registros = conferir(await api.listar());
         lista.replaceChildren();
@@ -66,6 +109,12 @@ function iniciarCadastro({ api, tituloNovo, nomeRegistro, camposTabela, carregar
                 celula.textContent = registro[campo] ?? '';
                 linha.appendChild(celula);
             }
+            const acoes = document.createElement('td');
+            acoes.append(
+                criarBotao('Editar', 'secundario', () => editar(registro), registro.id),
+                criarBotao('Excluir', 'excluir', () => excluir(registro), registro.id)
+            )
+            linha.appendChild(acoes);
             lista.appendChild(linha);
          }
     }
@@ -91,12 +140,20 @@ function iniciarCadastro({ api, tituloNovo, nomeRegistro, camposTabela, carregar
         const dados = Object.fromEntries(new FormData(formulario));
 
         executar(async () => {
-            conferir(await api.criar(dados));
+            if(idEdicao === null){
+                conferir(await api.criar(dados));
+            }else{
+                conferir(await api.atualizar({ ...dados, id: idEdicao}));
+            }
             limparFormulario();
             await atualizarAposGravacao('Registro salvo.');
         });
     });
 
+    cancelar.addEventListener('click', () => {
+        limparFormulario();
+        avisar('Edição cancelada.');
+    });
     document.getElementById('recarregar').addEventListener('click', () => {
         executar(async () => {
             await carregarCadastro();

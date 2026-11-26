@@ -117,8 +117,35 @@ function registrar(pagina, operacao, acao){
     });
 }
 
-registrar('alunos', 'listar', db.alunos.listar);
-registrar('alunos', 'criar', db.alunos.criar);
+function registrarCadastro(pagina, nome, cadastro){
+    registrar(pagina, 'listar', cadastro.listar);
+    registrar(pagina, 'criar', cadastro.criar);
+    registrar(pagina, 'atualizar', cadastro.atualizar);
+
+    registrar(pagina, 'excluir', async (IdleDeadline, evento) => {
+        if(!Number.isInteger(id) || id <= 0 || id > 4294967295){
+            return { cancelado: true };
+        }
+
+        const sessaoAtual = sessao;
+        const escolha = await dialog.showMessageBox(janela, {
+            type: 'question',
+            title: 'Excluir ' + nome,
+            message: `Excluir ${nome} de código ${id}?`,
+            buttons: ['Cancelar', 'Excluir'],
+            defaultId: 0,
+            cancelId: 0
+        });
+
+        if(escolha.response !== 1 || sessao !== sessaoAtual || !origemValida(evento, pagina)){
+            return { cancelado: true };
+        }
+        return cadastro.excluir(id);
+    })
+}
+registrarCadastro('alunos', 'aluno', db.alunos);
+registrarCadastro('cursos', 'curso', db.cursos);
+
 function criarJanela() {
     janela = new BrowserWindow({
         width: 500,

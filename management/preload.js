@@ -20,4 +20,5 @@ function apiCadastro(pagina){
     };
 }
 
+contextBridge.exposeInMainWorld('cursos', apiCadastro('cursos'));
 contextBridge.exposeInMainWorld('alunos', apiCadastro('alunos'));

@@ -51,6 +51,54 @@ input, select, textarea{
     background: white;
 }
 
+.cabecalhoLista{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.cabecalhoLista h2{
+    margin: 0;
+}
+
+#mensagem{
+    min-height: 24px;
+    color: #226b3d;
+}
+
+#mensagem.erro{
+    color: #b12323;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+caption{
+    text-align: left;
+    color: #526581;
+}
+
+th, td{
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #e5e9f0;
+    overflow-wrap: anywhere;
+}
+td:last-child{
+    white-space: nowrap;
+}
+
+td button{
+    font-size: 13px;
+    padding: 6px 8px;
+    margin-right: 5px;
+}
+
 /* TELA DE LOGIN */
 .paginaLogin main{
     max-width: 460px;
@@ -75,3 +123,4 @@ button{
     margin: 5px 0px;
     border-radius: 10px;
 }
+
