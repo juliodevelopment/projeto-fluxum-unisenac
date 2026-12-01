@@ -4,13 +4,14 @@ const senha = document.getElementById('senha');
 const entrar = document.getElementById('entrar');
 const mensagemLogin = document.getElementById('mensagemLogin');
 const botao = document.getElementById('btnMostrar');
+
 botao.addEventListener('click', () => {
     // Verifica o tipo atual e alterna entre 'text' e 'password'
-    if (inputSenha.type === 'password') {
-      inputSenha.type = 'text';
+    if (senha.type === 'password') {
+      senha.type = 'text';
       botao.textContent = 'Ocultar senha';
     } else {
-      inputSenha.type = 'password';
+      senha.type = 'password';
       botao.textContent = 'Mostrar';
     }
 });

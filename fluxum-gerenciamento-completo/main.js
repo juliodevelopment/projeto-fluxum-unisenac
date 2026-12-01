@@ -6,7 +6,7 @@ let janela = null;
 let sessao = null;
 
 function caminho(pagina){
-    return path.join(__dirname, pagina + '.html');
+    return path.join(__dirname, 'html/' + pagina + '.html');
 }
 
 function abrirTela(pagina){
@@ -17,7 +17,8 @@ function abrirTela(pagina){
 
 function criarJanela(){
     janela = new BrowserWindow({
-        width: 900, height: 720, minWidth: 650, maxHeight: 500,
+        width: 900, height: 720, minWidth: 650, maxHeight: 900,
+        icon: path.join(__dirname, './imgs/FXM.png'),
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
             nodeIntegration: false,

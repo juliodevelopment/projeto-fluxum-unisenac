@@ -7,12 +7,12 @@ const botao = document.getElementById('btnMostrar');
 
 botao.addEventListener('click', () => {
     // Verifica o tipo atual e alterna entre 'text' e 'password'
-    if (inputSenha.type === 'password') {
-      inputSenha.type = 'text';
-      botao.textContent = 'Ocultar senha';
+    if (senha.type === 'password') {
+      senha.type = 'text'
+      botao.innerHTML = '<i class="bi bi-eye-slash"></i>';
     } else {
-      inputSenha.type = 'password';
-      botao.textContent = 'Mostrar';
+      senha.type = 'password';
+      botao.innerHTML = '<i class="bi bi-eye-fill"></i>';
     }
 });
 
