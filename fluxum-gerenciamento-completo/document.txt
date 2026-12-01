@@ -1,0 +1,9 @@
+CENTRAL DE DOCUMENTAÇÃO E ANOTAÇÕES SOBRE O CONTEÚDO RELACIONADO AO PAINEL ADMINISTRATIVO DO SISTEMA DE FLUXUM.
+
+1. Instalação:
+Na hora da instalação o sistema vai puxar alguns componentes usados através do nodejs, sendo eles:
+    Mysql2 : para conectar com o banco de dados da empresa;
+    dotenv : serve para carregar os arquivos do .env
+    electron : Livraria principal para criar o sistema de gerenciamento da FLUXUM
+
+    

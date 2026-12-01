@@ -74,3 +74,129 @@ RNF12 - O sistema deve manter disponibilidade mínima de 99% do tempo, excluindo
     5.2.7 nodejs
     5.2.8 Electron
 ```
+
+
+
+-----------------------------
+Conexão com o banco de dados e estrutura dele:
+CREATE DATABASE IF NOT EXISTS fluxum_banco;
+
+USE fluxum_banco;
+
+CREATE TABLE IF NOT EXISTS usuario (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    senha CHAR(32) NOT NULL,
+    dataDeNascimento DATETIME, 
+    telefone VARCHAR(20) NOT NULL,
+    endereco VARCHAR(150) NOT NULL,
+    cpf VARCHAR(11) NOT NULL UNIQUE,
+    nacionalidade VARCHAR(50)
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS empresa (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL UNIQUE,
+    endereco VARCHAR(150) NOT NULL,
+    telefone VARCHAR(20) NOT NULL,
+    valor INT NOT NULL,
+    cnpj VARCHAR(14) NOT NULL UNIQUE,
+    ssh VARCHAR(8) NOT NULL,
+    ultimoSerial VARCHAR(255) NOT NULL UNIQUE
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS cliente (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    cpf VARCHAR(11) NOT NULL UNIQUE,
+    telefone VARCHAR(20) NOT NULL,
+    endereco VARCHAR(150) NOT NULL
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS endereco_cliente (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    cliente_id INT UNSIGNED NOT NULL,
+    cep VARCHAR(9) NOT NULL,
+    rua VARCHAR(150) NOT NULL,
+    numero VARCHAR(20) NOT NULL,
+    complemento VARCHAR(100),
+    bairro VARCHAR(100) NOT NULL,
+
+    FOREIGN KEY (cliente_id) REFERENCES cliente(id)
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS produto (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    descricao VARCHAR(400) NOT NULL,
+    valor DECIMAL(10, 2) NOT NULL,
+    quantidade INT,
+    empresa_id INT UNSIGNED NOT NULL,
+
+    FOREIGN KEY (empresa_id) REFERENCES empresa(id)
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS pedido (
+    cliente_id INT UNSIGNED NOT NULL,
+    produto_id INT UNSIGNED NOT NULL,
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    valor DECIMAL(10,2) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    empresa_id INT UNSIGNED NOT NULL,
+    endereco_id INT UNSIGNED NOT NULL,
+    frete DECIMAL(10, 2) NOT NULL,
+    valorTotal DECIMAL(10, 2) NOT NULL,
+
+    FOREIGN KEY (cliente_id) REFERENCES cliente(id),
+    FOREIGN KEY (empresa_id) REFERENCES empresa(id),
+    FOREIGN KEY (endereco_id) REFERENCES endereco_cliente(id)
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS pedido_item (
+    pedido_id INT UNSIGNED NOT NULL,
+    produto_id INT UNSIGNED NOT NULL,
+    quantidade INT UNSIGNED NOT NULL,
+    valorDoProduto DECIMAL(10, 2) NOT NULL,
+
+    FOREIGN KEY (pedido_id) REFERENCES pedido(id),
+    FOREIGN KEY (produto_id) REFERENCES produto(id)
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS fornecedor (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    telefone VARCHAR(20) NOT NULL,
+    endereco VARCHAR(150) NOT NULL,
+    empresa_id INT UNSIGNED NOT NULL,
+
+    FOREIGN KEY (empresa_id) REFERENCES empresa(id)
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS receita (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    produto_id INT UNSIGNED NOT NULL UNIQUE,
+    descricao VARCHAR(500),
+
+    FOREIGN KEY (produto_id) REFERENCES produto(id)
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS receita_item (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    receita_id INT UNSIGNED NOT NULL ,
+    ingrediente_produto_id INT UNSIGNED NOT NULL,
+    quantidade DECIMAL(10, 3) NOT NULL,
+
+    FOREIGN KEY (receita_id) REFERENCES receita(id),
+    FOREIGN KEY (ingrediente_produto_id) REFERENCES produto(id)
+
+    UNIQUE (receita_id, ingrediente_produto_id) 
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS frete (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nomeMotoboy VARCHAR(150),
+    pedido_id INT UNSIGNED NOT NULL UNIQUE,
+
+    FOREIGN KEY (pedido_id) REFERENCES pedido(id)
+) ENGINE = InnoDB;

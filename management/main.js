@@ -45,6 +45,8 @@ function abrirTela(pagina) {
         console.error('Falha ao abrir tela:', pagina, erro.code)
     });
 }
+
+
 function respostaErro(erro, pagina){
     if(erro.code === 'VALIDACAO'){
         return {ok: false, erro: erro.message};
